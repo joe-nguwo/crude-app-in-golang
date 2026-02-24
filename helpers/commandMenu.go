@@ -3,6 +3,8 @@ package helpers
 import (
 	"fmt"
 	"console-based-app/models"
+	"bufio"
+	"os"
 
 )
 
@@ -21,11 +23,21 @@ func CommandMenu(){
 			switch choice {
 			case 1:
 				DisplayCustomerList(models.Customers)
-				//display
+				fmt.Println("Input'Enter' to go back to command menu....")
+				bufio.NewReader(os.Stdin).ReadBytes('\n')
+				ShowCommands()
+			case 2:
+				var customerId int
+				fmt.Println("============")
+				fmt.Println("Input Customer ID : ")
+				fmt.Scan(&customerId)
+				fmt.Println("\nDisplaying Customer with ID ",customerId)
+				DisplayCustomerById(customerId, models.Customers)
+			
 				
 			}
-			fmt.Println("hello")
-			break
+		
+			
 		}
 
 		
